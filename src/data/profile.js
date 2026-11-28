@@ -7,7 +7,7 @@ export const PROFILE = {
   location: 'Indore, India',
   timezone: 'Asia/Kolkata',
   relocation: 'Open to relocation',
-  availability: 'Available for full-time roles',
+  availability: 'Open to full-time & freelance work',
   github: 'https://github.com/ArpitAware',
   linkedin: 'https://linkedin.com/in/arpit-aware',
   resume: '/resume.pdf',
@@ -21,14 +21,14 @@ export const PROFILE = {
   facts: [
     ['Based in', 'Indore, MP'],
     ['Focus', 'RAG · LLMs · FastAPI'],
-    ['Currently', 'AI Engineer Trainee'],
+    ['Currently', 'Software Engineer (AI/GenAI)'],
     ['Education', 'B.Tech CSE, 2021–2025'],
     ['Working style', 'Own it end to end'],
     ['Languages', 'English · Hindi'],
   ],
   stats: [
     { value: 12, suffix: '', label: 'Projects shipped' },
-    { value: 1, suffix: '+ yr', label: 'In production AI' },
+    { value: 7, suffix: ' mo', label: 'In production AI' },
     { value: 3, suffix: '', label: 'AI products in production' },
     { value: 2, suffix: '', label: 'Companies shipped for' },
   ],
@@ -36,7 +36,7 @@ export const PROFILE = {
 
 export const NAV = [
   { id: 'showcase', label: 'Showcase' },
-  { id: 'services', label: 'Build with me' },
+  { id: 'services', label: 'Freelance' },
   { id: 'work', label: 'Work' },
   { id: 'about', label: 'About' },
   { id: 'skills', label: 'Stack' },
@@ -125,7 +125,7 @@ export const PROCESS = [
 export const TIMELINE = [
   {
     date: 'May 2026 — Present',
-    title: 'AI Engineer Trainee',
+    title: 'Software Engineer (AI/GenAI)',
     org: 'Throughout Technologies Pvt. Ltd.',
     points: [
       'Production Gen AI on Python, FastAPI, LangChain and LangGraph for a multi-tenant enterprise platform',
@@ -136,9 +136,9 @@ export const TIMELINE = [
   },
   {
     date: 'Jan 2026 — Apr 2026',
-    title: 'Full Stack Developer Intern',
+    title: 'Python Developer Intern',
     org: 'GrowTech',
-    desc: 'Built full-stack applications with React, Node, Express and MongoDB, including REST APIs and auth modules.',
+    desc: 'Built backend services in Python with FastAPI, and trained on the AI concepts those services now run on.',
   },
   {
     date: '2021 — 2025',

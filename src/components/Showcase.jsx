@@ -37,14 +37,14 @@ export default function Showcase() {
       <div className="container">
         <div className="section__head section__head--wide">
           <Reveal as="p" className="eyebrow">
-            02 — What I build
+            02 — In production
           </Reveal>
           <Reveal as="h2" className="h2" delay={60}>
-            Interfaces for the parts <em className="accent">models get wrong</em>
+            What I <em className="accent">build</em>
           </Reveal>
           <Reveal as="p" className="lede" delay={120}>
-            Retrieval, confidence, latency and the handoff to a human. Three patterns I ship
-            in production — running here on sample data.
+            Answers users can trust: grounded retrieval, measurable pipelines and a clean handoff
+            to a human. Three patterns I ship in production — running here on sample data.
           </Reveal>
         </div>
 

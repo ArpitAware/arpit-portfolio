@@ -7,7 +7,10 @@
     <meta name="color-scheme" content="dark light" />
     <script>
       // Apply the saved theme before first paint so light mode never flashes dark.
+      // `.js` hides the static fallback as soon as scripts run; crawlers and
+      // tools without JS still find the real content in the markup.
       (function () {
+        document.documentElement.classList.add('js');
         try {
           document.documentElement.dataset.theme =
             localStorage.getItem('aa-theme') === 'light' ? 'light' : 'dark';
@@ -16,6 +19,58 @@
         }
       })();
     </script>
+    <style>
+      html {
+        background: #08090c;
+      }
+      .js .boot {
+        display: none;
+      }
+      .boot {
+        max-width: 44rem;
+        margin: 0 auto;
+        padding: 4rem 1.5rem;
+        color: #f2f0ea;
+        font-family: 'Instrument Sans', system-ui, sans-serif;
+        line-height: 1.65;
+      }
+      .boot__k {
+        font-family: 'DM Mono', ui-monospace, monospace;
+        font-size: 0.6875rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #cdf751;
+      }
+      .boot__name {
+        margin: 0.75rem 0 0;
+        font-family: 'Instrument Serif', Georgia, serif;
+        font-weight: 400;
+        font-size: clamp(2.5rem, 7vw, 4rem);
+        line-height: 1;
+        letter-spacing: -0.03em;
+      }
+      .boot__role {
+        margin: 0.5rem 0 0;
+        color: #a6a8a3;
+      }
+      .boot__bio {
+        margin: 1rem 0 0;
+        color: #a6a8a3;
+      }
+      .boot__links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 1.25rem;
+        margin: 1.5rem 0 0;
+        padding: 0;
+        list-style: none;
+        font-size: 0.875rem;
+      }
+      .boot a {
+        color: #f2f0ea;
+        border-bottom: 1px solid rgba(242, 240, 234, 0.3);
+      }
+    </style>
     <title>Arpit Aware — AI Engineer</title>
     <meta
       name="description"
@@ -40,11 +95,31 @@
     />
   </head>
   <body>
-    <div id="root"></div>
-    <noscript>
-      This portfolio needs JavaScript. Reach Arpit at
-      <a href="mailto:arpitaware65@gmail.com">arpitaware65@gmail.com</a>.
-    </noscript>
+    <div id="root">
+      <!-- Static fallback: browsers, crawlers and tools that do not run JS read
+           this name, role, bio and links. React replaces it on mount. -->
+      <div class="boot">
+        <p class="boot__k">Indore, India · Open to full-time &amp; freelance work</p>
+        <h1 class="boot__name">Arpit Aware</h1>
+        <p class="boot__role">AI engineer — Generative AI, RAG and LLM backends</p>
+        <p class="boot__bio">
+          I build production Generative AI systems in Python, FastAPI, LangGraph and LangChain:
+          retrieval that finds the right passage, agentic workflows that stay predictable, and
+          backends that hold up in production.
+        </p>
+        <p class="boot__bio">
+          Currently a Software Engineer (AI/GenAI) at Throughout Technologies, shipping
+          multi-tenant assistants, meeting intelligence and multimodal assessment platforms.
+        </p>
+        <ul class="boot__links">
+          <li><a href="mailto:arpitaware65@gmail.com">arpitaware65@gmail.com</a></li>
+          <li><a href="https://github.com/ArpitAware">GitHub</a></li>
+          <li><a href="https://linkedin.com/in/arpit-aware">LinkedIn</a></li>
+          <li><a href="/resume.pdf">Résumé (PDF)</a></li>
+          <li><a href="/projects">Projects</a></li>
+        </ul>
+      </div>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

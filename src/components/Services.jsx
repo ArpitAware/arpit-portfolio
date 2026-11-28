@@ -3,7 +3,7 @@ import Icon from './Icon';
 import Reveal from './Reveal';
 import { PROFILE, SERVICES } from '../data/profile';
 
-export default function Services({ eyebrow = '03 — Services' }) {
+export default function Services({ eyebrow = '03 — Freelance & contract' }) {
   return (
     <section id="services" className="section svc-section">
       <div className="svc-section__glow" aria-hidden="true" />
@@ -19,8 +19,9 @@ export default function Services({ eyebrow = '03 — Services' }) {
             </Reveal>
           </div>
           <Reveal as="p" className="svc-head__lede" delay={120}>
-            Six ways I plug in: a retrieval fix, an agent that has to earn trust, or the whole
-            product built end to end. Scope changes — the standard doesn’t.
+            Six ways I plug in — a retrieval fix, an agent that has to earn trust, or the whole
+            product built end to end. Available for full-time roles as well; scope changes, the
+            standard doesn’t.
           </Reveal>
         </div>
 

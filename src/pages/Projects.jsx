@@ -74,7 +74,7 @@ export default function Projects() {
         </div>
       </section>
 
-      <Services eyebrow="Services" />
+      <Services eyebrow="Freelance & contract" />
     </>
   );
 }
