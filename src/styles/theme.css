@@ -1,57 +1,62 @@
 /* ── light theme ───────────────────────────────────────────────────
-   Dark stays the designed default. Light is a warm paper field: the ink
-   surfaces flip, the acid lime becomes a dark olive so text and accents stay
-   legible, and the product mocks (console, showcase frame, card screens) stay
-   dark on purpose — they read as real app screenshots on paper.
+   Dark stays the designed default. Light is a cool glacier-blue field rather
+   than cream or white: the ink surfaces flip to tinted blue, the acid lime
+   becomes a cobalt so text and accents stay legible, and the product mocks
+   (console, showcase frame, card screens) stay dark on purpose — they read as
+   real app screenshots on a light surface.
    ───────────────────────────────────────────────────────────────── */
 
 :root[data-theme='light'] {
   color-scheme: light;
 
-  /* ink surfaces → paper */
-  --ink: #f4f1e8;
-  --ink-2: #ece8dc;
-  --surface: #fffdf7;
-  --surface-2: #f7f3e8;
-  --line: rgba(20, 21, 15, 0.13);
-  --line-strong: rgba(20, 21, 15, 0.32);
-  --line-faint: rgba(20, 21, 15, 0.07);
+  /* ink surfaces → tinted glacier blue, never flat white */
+  --ink: #e7eff9;
+  --ink-2: #dfe8f4;
+  --surface: #f5faff;
+  --surface-2: #e9f1fa;
+  --line: rgba(13, 31, 51, 0.14);
+  --line-strong: rgba(13, 31, 51, 0.34);
+  --line-faint: rgba(13, 31, 51, 0.06);
 
   /* ink text */
-  --fg: #14150f;
-  --fg-2: #4c4f45;
-  --fg-3: #77796d;
+  --fg: #0c1a29;
+  --fg-2: #45586b;
+  --fg-3: #6b7e91;
 
-  /* paper band (one step deeper than the page so it still reads as a band) */
-  --paper: #e8e3d4;
-  --paper-2: #ddd7c6;
-  --paper-ink: #14150f;
-  --paper-muted: #5b5e51;
-  --paper-line: rgba(20, 21, 15, 0.16);
+  /* band surfaces (a deeper steel blue so it still reads as a band) */
+  --paper: #d3e2f2;
+  --paper-2: #c4d7ec;
+  --paper-ink: #0c1a29;
+  --paper-muted: #4b6379;
+  --paper-line: rgba(13, 31, 51, 0.17);
 
-  /* accents — olive holds contrast on cream, lime does not */
-  --accent: #4f6b00;
-  --accent-hover: #405700;
-  --accent-2: #5a56c6;
-  --accent-3: #bd4527;
-  --on-accent: #f6f9ec;
+  /* accents — cobalt holds contrast on blue-grey, lime does not */
+  --accent: #14529f;
+  --accent-hover: #0f3f7d;
+  --accent-2: #5b4fd0;
+  --accent-3: #b23a1c;
+  --on-accent: #f3f8ff;
 
-  --nav-bg: rgba(244, 241, 232, 0.82);
-  --hover-wash: rgba(20, 21, 15, 0.045);
-  --grid-line: rgba(20, 21, 15, 0.06);
-  --grid-line-2: rgba(20, 21, 15, 0.04);
-  --hero-wash: rgba(20, 26, 12, 0.07);
-  --hero-grad: linear-gradient(180deg, #f7f4eb 0%, #f3f0e6 46%, #efece0 100%);
-  --card-grad: linear-gradient(140deg, #fbf8ef 0%, #f2eee2 62%);
-  --shadow-lift: 0 30px 70px rgba(38, 36, 24, 0.16);
-  --backdrop: rgba(52, 50, 38, 0.42);
-  --scroll-thumb: #c9c3b1;
-  --scroll-thumb-hover: #b4ae9c;
+  --nav-bg: rgba(231, 239, 249, 0.82);
+  --hover-wash: rgba(13, 31, 51, 0.05);
+  --grid-line: rgba(13, 31, 51, 0.07);
+  --grid-line-2: rgba(13, 31, 51, 0.045);
+  --hero-wash: rgba(16, 40, 70, 0.06);
+  --hero-grad: linear-gradient(180deg, #f1f7fd 0%, #e8f0fa 46%, #e2ecf7 100%);
+  --card-grad: linear-gradient(140deg, #f7fbff 0%, #e9f1fb 62%);
+  --shadow-lift: 0 30px 70px rgba(18, 40, 66, 0.15);
+  --backdrop: rgba(16, 34, 54, 0.44);
+  --scroll-thumb: #b6c8db;
+  --scroll-thumb-hover: #a1b7cd;
 }
 
-/* the hero field is mostly light already — just soften it */
+/* the hero wash goes cool so no lime or coral sits on the blue field */
 :root[data-theme='light'] .hero__bg {
-  opacity: 0.55;
+  background:
+    radial-gradient(44% 42% at 90% -8%, rgba(20, 82, 159, 0.16), transparent 64%),
+    radial-gradient(56% 50% at -6% 26%, rgba(91, 79, 208, 0.12), transparent 68%),
+    radial-gradient(42% 34% at 58% 106%, rgba(0, 150, 178, 0.1), transparent 72%),
+    radial-gradient(64% 56% at 58% 30%, var(--hero-wash), transparent 70%);
 }
 
 :root[data-theme='light'] .hero::after {
@@ -59,8 +64,8 @@
 }
 
 :root[data-theme='light'] .hero__orb {
-  --orb-line: 79, 107, 0;
-  --orb-node: 20, 21, 15;
+  --orb-line: 20, 82, 159;
+  --orb-node: 12, 26, 41;
   opacity: 0.5;
 }
 
@@ -70,18 +75,18 @@
   opacity: 0.55;
 }
 
-/* dark panels on paper throw a paper shadow, not a black one */
+/* dark panels on a light page throw a cool shadow, not a warm one */
 :root[data-theme='light'] .console,
 :root[data-theme='light'] .frame {
-  box-shadow: 0 24px 60px rgba(38, 36, 24, 0.2);
+  box-shadow: 0 24px 60px rgba(18, 40, 66, 0.22);
 }
 
 :root[data-theme='light'] .dialog {
-  box-shadow: 0 40px 100px rgba(38, 36, 24, 0.28);
+  box-shadow: 0 40px 100px rgba(18, 40, 66, 0.3);
 }
 
 /* the featured screens sit inside a light card — give them a defined edge */
 :root[data-theme='light'] .feat__visual,
 :root[data-theme='light'] .card__thumb {
-  border-color: rgba(20, 21, 15, 0.16);
+  border-color: rgba(13, 31, 51, 0.18);
 }

@@ -554,6 +554,12 @@
   --fg: #f2f0ea;
   --fg-2: #a6a8a3;
   --fg-3: #6c6f6a;
+  /* the terminal keeps its lime signal colour in light mode too */
+  --accent: #cdf751;
+  --accent-hover: #dcff72;
+  --accent-2: #9b9bff;
+  --accent-3: #ff7a5c;
+  --on-accent: #0a0b06;
   /* inherited text must stay light on this surface, not follow the page */
   color: var(--fg-2);
   position: relative;
@@ -902,6 +908,11 @@
   --fg: #f2f0ea;
   --fg-2: #a6a8a3;
   --fg-3: #6c6f6a;
+  --accent: #cdf751;
+  --accent-hover: #dcff72;
+  --accent-2: #9b9bff;
+  --accent-3: #ff7a5c;
+  --on-accent: #0a0b06;
   color: var(--fg-2);
   border: 1px solid var(--line-strong);
   border-radius: var(--r-md);
@@ -1778,6 +1789,11 @@
   --fg: #f2f0ea;
   --fg-2: #a6a8a3;
   --fg-3: #6c6f6a;
+  --accent: #cdf751;
+  --accent-hover: #dcff72;
+  --accent-2: #9b9bff;
+  --accent-3: #ff7a5c;
+  --on-accent: #0a0b06;
   color: var(--fg-3);
   position: absolute;
   inset: 14px;
