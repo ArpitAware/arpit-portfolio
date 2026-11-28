@@ -7,7 +7,7 @@ export default function About() {
       <div className="container about__grid">
         <div>
           <Reveal as="p" className="eyebrow">
-            04 — About
+            05 — About
           </Reveal>
 
           <Reveal as="p" className="about__statement" delay={60} style={{ marginTop: '1.25rem' }}>

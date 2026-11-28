@@ -7,7 +7,7 @@ export default function Process() {
       <div className="container">
         <div className="section__head">
           <Reveal as="p" className="eyebrow">
-            06 — Approach
+            07 — Approach
           </Reveal>
           <Reveal as="h2" className="h2" delay={60}>
             How the work <em className="accent">gets done</em>

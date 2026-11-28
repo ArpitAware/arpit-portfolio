@@ -7,7 +7,7 @@ export default function Journey() {
       <div className="container">
         <div className="section__head">
           <Reveal as="p" className="eyebrow">
-            07 — Background
+            08 — Background
           </Reveal>
           <Reveal as="h2" className="h2" delay={60}>
             The road <em className="accent">so far</em>

@@ -7,7 +7,7 @@ export default function Skills() {
       <div className="container">
         <div className="section__head">
           <Reveal as="p" className="eyebrow">
-            05 — Stack
+            06 — Stack
           </Reveal>
           <Reveal as="h2" className="h2" delay={60}>
             Tools I reach for <em className="accent">first</em>

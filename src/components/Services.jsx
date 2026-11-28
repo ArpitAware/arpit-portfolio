@@ -1,36 +1,41 @@
+import { ArrowUpRight } from 'lucide-react';
 import Icon from './Icon';
 import Reveal from './Reveal';
-import { SERVICES } from '../data/profile';
+import { PROFILE, SERVICES } from '../data/profile';
 
-export default function Services() {
+export default function Services({ eyebrow = '03 — Services' }) {
   return (
-    <section id="services" className="section">
+    <section id="services" className="section svc-section">
+      <div className="svc-section__glow" aria-hidden="true" />
+
       <div className="container">
-        <div className="section__head">
-          <Reveal as="p" className="eyebrow">
-            08 — Services
-          </Reveal>
-          <Reveal as="h2" className="h2" delay={60}>
-            Build with <em className="accent">me</em>
-          </Reveal>
-          <Reveal as="p" className="lede" delay={120}>
-            Engagement shapes vary — a retrieval fix, a backend build or a full product.
-            The standard of work does not.
+        <div className="svc-head">
+          <div className="svc-head__left">
+            <Reveal as="p" className="eyebrow">
+              {eyebrow}
+            </Reveal>
+            <Reveal as="h2" className="h2" delay={60}>
+              Build with <em className="accent">me</em>
+            </Reveal>
+          </div>
+          <Reveal as="p" className="svc-head__lede" delay={120}>
+            Six ways I plug in: a retrieval fix, an agent that has to earn trust, or the whole
+            product built end to end. Scope changes — the standard doesn’t.
           </Reveal>
         </div>
 
-        <div className="services">
+        <div className="svc-list">
           {SERVICES.map((service, index) => (
-            <Reveal className="service" key={service.num} delay={(index % 2) * 70}>
-              <div className="service__top">
-                <span className="service__icon">
-                  <Icon name={service.icon} size={16} />
-                </span>
-                <span className="service__num">{service.num}</span>
+            <Reveal className="svc" key={service.num} delay={(index % 3) * 60}>
+              <span className="svc__num">{service.num}</span>
+              <span className="svc__icon">
+                <Icon name={service.icon} size={15} />
+              </span>
+              <div className="svc__copy">
+                <h3 className="svc__title">{service.title}</h3>
+                <p className="svc__desc">{service.desc}</p>
               </div>
-              <h3 className="service__title">{service.title}</h3>
-              <p className="service__desc">{service.desc}</p>
-              <div className="service__tags">
+              <div className="svc__tags">
                 {service.tags.map((tag) => (
                   <span className="tag" key={tag}>
                     {tag}
@@ -40,6 +45,14 @@ export default function Services() {
             </Reveal>
           ))}
         </div>
+
+        <Reveal className="svc-cta" delay={80}>
+          <p className="svc-cta__k">Not sure which one you need?</p>
+          <a className="svc-cta__link" href={`mailto:${PROFILE.email}`}>
+            Describe the problem — I’ll scope it
+            <ArrowUpRight aria-hidden="true" />
+          </a>
+        </Reveal>
       </div>
     </section>
   );

@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import ProjectCard from '../components/ProjectCard';
 import ProjectDialog from '../components/ProjectDialog';
+import Services from '../components/Services';
 import { FILTERS, PROJECTS } from '../data/projects';
 
 const VALID = new Set(FILTERS.map((filter) => filter.key));
@@ -76,6 +77,8 @@ export default function Projects() {
           )}
         </div>
       </section>
+
+      <Services eyebrow="Services" />
 
       {selected && <ProjectDialog project={selected} onClose={() => setSelected(null)} />}
     </>
