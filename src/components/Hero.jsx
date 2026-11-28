@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowDownRight, ArrowUpRight, MapPin } from 'lucide-react';
 import LiveConsole from './LiveConsole';
+import VectorGlobe from './VectorGlobe';
 import { PROFILE } from '../data/profile';
 import { useLocalTime, prefersReducedMotion } from '../hooks/useLocalTime';
 
@@ -32,6 +33,7 @@ export default function Hero() {
     <section className="hero" id="top">
       <div className="hero__bg" aria-hidden="true" />
       <div className="hero__grid" aria-hidden="true" />
+      <VectorGlobe />
 
       <div className="container hero__inner">
         <div className="hero__left">
