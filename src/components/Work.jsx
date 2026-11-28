@@ -1,13 +1,10 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import FeaturedCard from './FeaturedCard';
-import ProjectDialog from './ProjectDialog';
 import Reveal from './Reveal';
 import { PROJECTS } from '../data/projects';
 
 export default function Work() {
-  const [selected, setSelected] = useState(null);
   const featured = PROJECTS.slice(0, 5);
 
   return (
@@ -43,13 +40,10 @@ export default function Work() {
               index={index}
               flip={index % 2 === 1}
               delay={(index % 2) * 80}
-              onOpen={setSelected}
             />
           ))}
         </div>
       </div>
-
-      {selected && <ProjectDialog project={selected} onClose={() => setSelected(null)} />}
     </section>
   );
 }

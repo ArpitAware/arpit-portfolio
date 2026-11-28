@@ -1,8 +1,6 @@
-import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import ProjectCard from '../components/ProjectCard';
-import ProjectDialog from '../components/ProjectDialog';
 import Services from '../components/Services';
 import { FILTERS, PROJECTS } from '../data/projects';
 
@@ -10,7 +8,6 @@ const VALID = new Set(FILTERS.map((filter) => filter.key));
 
 export default function Projects() {
   const [params, setParams] = useSearchParams();
-  const [selected, setSelected] = useState(null);
 
   const requested = params.get('tag') ?? 'all';
   const active = VALID.has(requested) ? requested : 'all';
@@ -68,7 +65,6 @@ export default function Projects() {
                   key={project.id}
                   project={project}
                   delay={(index % 2) * 80}
-                  onOpen={setSelected}
                 />
               ))}
             </div>
@@ -79,8 +75,6 @@ export default function Projects() {
       </section>
 
       <Services eyebrow="Services" />
-
-      {selected && <ProjectDialog project={selected} onClose={() => setSelected(null)} />}
     </>
   );
 }

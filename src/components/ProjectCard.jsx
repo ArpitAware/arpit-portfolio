@@ -1,8 +1,9 @@
+import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import ProjectVisual from './ProjectVisual';
 import Reveal from './Reveal';
 
-export default function ProjectCard({ project, wide = false, delay = 0, onOpen }) {
+export default function ProjectCard({ project, wide = false, delay = 0 }) {
   return (
     <Reveal as="article" className={`card${wide ? ' card--wide' : ''}`} delay={delay}>
       <div className="card__thumb" style={{ '--c': project.accent }}>
@@ -33,10 +34,11 @@ export default function ProjectCard({ project, wide = false, delay = 0, onOpen }
         </div>
 
         <div className="card__foot">
-          <button type="button" className="card__more" onClick={() => onOpen(project)}>
+          <Link to={`/work/${project.id}`} className="card__more">
             Case study
+            <span className="sr-only">: {project.title}</span>
             <ArrowUpRight aria-hidden="true" />
-          </button>
+          </Link>
           {project.confidential ? (
             <span className="card__repo card__repo--locked">
               Source private<span className="sr-only"> for {project.title}</span> · client NDA

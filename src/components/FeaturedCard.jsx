@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import ProjectVisual from './ProjectVisual';
 import Reveal from './Reveal';
@@ -5,10 +6,9 @@ import Reveal from './Reveal';
 /**
  * Large "featured product" card: copy on one side, a live-looking product
  * surface on the other, alternating sides down the page. The whole body is
- * the case-study trigger; the source link sits outside it so both stay real
- * controls.
+ * case-study link; the source link sits outside it so both stay real controls.
  */
-export default function FeaturedCard({ project, index, flip = false, delay = 0, onOpen }) {
+export default function FeaturedCard({ project, index, flip = false, delay = 0 }) {
   return (
     <Reveal
       as="article"
@@ -16,12 +16,7 @@ export default function FeaturedCard({ project, index, flip = false, delay = 0, 
       delay={delay}
       style={{ '--c': project.accent }}
     >
-      <button
-        type="button"
-        className="feat__main"
-        onClick={() => onOpen(project)}
-        aria-label={`Open case study: ${project.title}`}
-      >
+      <Link to={`/work/${project.id}`} className="feat__main">
         <span className="feat__copy">
           <span className="feat__meta">
             <span className="feat__num">{project.num}</span>
@@ -46,16 +41,16 @@ export default function FeaturedCard({ project, index, flip = false, delay = 0, 
             ))}
           </span>
 
-          <span className="feat__cta" aria-hidden="true">
-            Read the case study
-            <ArrowUpRight />
-          </span>
+                  <span className="feat__cta" aria-hidden="true">
+          Read the case study
+          <ArrowUpRight />
         </span>
+      </span>
 
         <span className="feat__visual">
           <ProjectVisual project={project} />
         </span>
-      </button>
+      </Link>
 
       <div className="feat__foot">
         <span className="feat__count">
