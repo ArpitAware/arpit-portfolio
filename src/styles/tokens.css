@@ -1,0 +1,48 @@
+:root {
+  color-scheme: dark;
+
+  /* ink surfaces */
+  --ink: #07080a;
+  --ink-2: #0b0d10;
+  --surface: #101316;
+  --surface-2: #171b1f;
+  --line: rgba(255, 255, 255, 0.085);
+  --line-strong: rgba(255, 255, 255, 0.2);
+
+  /* ink text */
+  --fg: #f2f0ea;
+  --fg-2: #a6a8a3;
+  --fg-3: #6c6f6a;
+
+  /* paper (inverted band) */
+  --paper: #ece8dd;
+  --paper-2: #e3dfd2;
+  --paper-ink: #14150f;
+  --paper-muted: #565a4d;
+  --paper-line: rgba(20, 21, 15, 0.14);
+
+  /* accents */
+  --accent: #cdf751;
+  --accent-2: #9b9bff;
+  --accent-3: #ff7a5c;
+
+  /* type */
+  --serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "DM Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* geometry */
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-pill: 999px;
+  --max: 1220px;
+  --gut: clamp(1.25rem, 4.5vw, 3rem);
+  --nav-h: 66px;
+
+  /* motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --fast: 150ms;
+  --med: 260ms;
+  --slow: 760ms;
+}
