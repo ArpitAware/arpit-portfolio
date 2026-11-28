@@ -65,7 +65,7 @@ export default function LiveConsole() {
       role="img"
       aria-label="Illustration: a retrieval-augmented query moving through parsing, hybrid retrieval, reranking and generation, returning a cited answer."
     >
-      <div aria-hidden="true">
+      <div className="console__inner" aria-hidden="true">
         <div className="console__bar">
           <span className="console__dots">
             <i />

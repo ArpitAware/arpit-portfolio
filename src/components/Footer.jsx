@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowUp } from 'lucide-react';
-import { NAV, PROFILE } from '../data/profile';
+import { NAV } from '../data/profile';
 import { prefersReducedMotion } from '../hooks/useLocalTime';
 
 export default function Footer() {
@@ -12,8 +12,8 @@ export default function Footer() {
     <footer className="footer">
       <div className="container footer__inner">
         <div className="footer__brand">
-          <span className="nav__mark" aria-hidden="true">
-            {PROFILE.initials}
+          <span className="footer__mark" aria-hidden="true">
+            A<i>.</i>
           </span>
           <span>
             Arpit Aware — AI engineer. Built with React,{" "}

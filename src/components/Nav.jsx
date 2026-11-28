@@ -65,10 +65,9 @@ export default function Nav() {
       <header className={`nav${scrolled ? ' is-scrolled' : ''}`}>
         <div className="container nav__inner">
           <Link to="/" className="nav__logo" aria-label="Arpit Aware — home">
-            <span className="nav__mark" aria-hidden="true">
-              {PROFILE.initials}
+            <span className="nav__wordmark" aria-hidden="true">
+              Arpit Aware<i>.</i>
             </span>
-            <span className="nav__name">Arpit Aware</span>
           </Link>
 
           <nav className="nav__links" aria-label="Page sections">

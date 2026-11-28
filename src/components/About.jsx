@@ -36,10 +36,10 @@ export default function About() {
         <Reveal delay={100}>
           <figure className="portrait">
             <img
-              src="/arpit.png"
+              src="/arpit.webp"
               alt="Arpit Aware"
-              width="720"
-              height="810"
+              width="820"
+              height="736"
               loading="lazy"
               decoding="async"
             />
