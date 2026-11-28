@@ -9,53 +9,53 @@
 :root[data-theme='light'] {
   color-scheme: light;
 
-  /* ink surfaces → tinted glacier blue, never flat white */
-  --ink: #e7eff9;
-  --ink-2: #dfe8f4;
-  --surface: #f5faff;
-  --surface-2: #e9f1fa;
-  --line: rgba(13, 31, 51, 0.14);
-  --line-strong: rgba(13, 31, 51, 0.34);
-  --line-faint: rgba(13, 31, 51, 0.06);
+  /* ink surfaces → saturated pastel blue, not a hint of white */
+  --ink: #d5e4f6;
+  --ink-2: #c9dcf1;
+  --surface: #e9f2fc;
+  --surface-2: #dceaf9;
+  --line: rgba(11, 33, 58, 0.16);
+  --line-strong: rgba(11, 33, 58, 0.38);
+  --line-faint: rgba(11, 33, 58, 0.07);
 
   /* ink text */
-  --fg: #0c1a29;
-  --fg-2: #45586b;
-  --fg-3: #6b7e91;
+  --fg: #08192b;
+  --fg-2: #2f465d;
+  --fg-3: #47607a;
 
   /* band surfaces (a deeper steel blue so it still reads as a band) */
-  --paper: #d3e2f2;
-  --paper-2: #c4d7ec;
-  --paper-ink: #0c1a29;
-  --paper-muted: #4b6379;
-  --paper-line: rgba(13, 31, 51, 0.17);
+  --paper: #bfd5ec;
+  --paper-2: #b0c9e5;
+  --paper-ink: #08192b;
+  --paper-muted: #3c556e;
+  --paper-line: rgba(11, 33, 58, 0.2);
 
-  /* accents — cobalt holds contrast on blue-grey, lime does not */
-  --accent: #14529f;
-  --accent-hover: #0f3f7d;
-  --accent-2: #5b4fd0;
-  --accent-3: #b23a1c;
-  --on-accent: #f3f8ff;
+  /* accents — deep cobalt holds contrast on blue, lime does not */
+  --accent: #0f4a94;
+  --accent-hover: #0b3a77;
+  --accent-2: #4c41c4;
+  --accent-3: #a8330f;
+  --on-accent: #f1f7ff;
 
-  --nav-bg: rgba(231, 239, 249, 0.82);
-  --hover-wash: rgba(13, 31, 51, 0.05);
-  --grid-line: rgba(13, 31, 51, 0.07);
-  --grid-line-2: rgba(13, 31, 51, 0.045);
-  --hero-wash: rgba(16, 40, 70, 0.06);
-  --hero-grad: linear-gradient(180deg, #f1f7fd 0%, #e8f0fa 46%, #e2ecf7 100%);
-  --card-grad: linear-gradient(140deg, #f7fbff 0%, #e9f1fb 62%);
-  --shadow-lift: 0 30px 70px rgba(18, 40, 66, 0.15);
-  --backdrop: rgba(16, 34, 54, 0.44);
-  --scroll-thumb: #b6c8db;
-  --scroll-thumb-hover: #a1b7cd;
+  --nav-bg: rgba(213, 228, 246, 0.85);
+  --hover-wash: rgba(11, 33, 58, 0.06);
+  --grid-line: rgba(11, 33, 58, 0.08);
+  --grid-line-2: rgba(11, 33, 58, 0.055);
+  --hero-wash: rgba(12, 44, 84, 0.08);
+  --hero-grad: linear-gradient(180deg, #e4eefb 0%, #d7e6f7 46%, #cfe1f4 100%);
+  --card-grad: linear-gradient(140deg, #eaf3fe 0%, #d8e7f8 62%);
+  --shadow-lift: 0 30px 70px rgba(10, 36, 66, 0.18);
+  --backdrop: rgba(10, 28, 50, 0.48);
+  --scroll-thumb: #9fbcd8;
+  --scroll-thumb-hover: #8caecf;
 }
 
 /* the hero wash goes cool so no lime or coral sits on the blue field */
 :root[data-theme='light'] .hero__bg {
   background:
-    radial-gradient(44% 42% at 90% -8%, rgba(20, 82, 159, 0.16), transparent 64%),
-    radial-gradient(56% 50% at -6% 26%, rgba(91, 79, 208, 0.12), transparent 68%),
-    radial-gradient(42% 34% at 58% 106%, rgba(0, 150, 178, 0.1), transparent 72%),
+    radial-gradient(44% 42% at 90% -8%, rgba(15, 74, 148, 0.2), transparent 64%),
+    radial-gradient(56% 50% at -6% 26%, rgba(76, 65, 196, 0.14), transparent 68%),
+    radial-gradient(42% 34% at 58% 106%, rgba(0, 150, 178, 0.13), transparent 72%),
     radial-gradient(64% 56% at 58% 30%, var(--hero-wash), transparent 70%);
 }
 
@@ -64,8 +64,8 @@
 }
 
 :root[data-theme='light'] .hero__orb {
-  --orb-line: 20, 82, 159;
-  --orb-node: 12, 26, 41;
+  --orb-line: 15, 74, 148;
+  --orb-node: 8, 25, 43;
   opacity: 0.5;
 }
 

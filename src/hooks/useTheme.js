@@ -22,7 +22,7 @@ export default function useTheme() {
     }
 
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'light' ? '#e7eff9' : '#08090c');
+    if (meta) meta.setAttribute('content', theme === 'light' ? '#d5e4f6' : '#08090c');
   }, [theme]);
 
   const toggle = useCallback(() => setTheme((value) => (value === 'light' ? 'dark' : 'light')), []);
