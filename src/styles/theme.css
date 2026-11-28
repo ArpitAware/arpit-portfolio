@@ -1,0 +1,87 @@
+/* ── light theme ───────────────────────────────────────────────────
+   Dark stays the designed default. Light is a warm paper field: the ink
+   surfaces flip, the acid lime becomes a dark olive so text and accents stay
+   legible, and the product mocks (console, showcase frame, card screens) stay
+   dark on purpose — they read as real app screenshots on paper.
+   ───────────────────────────────────────────────────────────────── */
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  /* ink surfaces → paper */
+  --ink: #f4f1e8;
+  --ink-2: #ece8dc;
+  --surface: #fffdf7;
+  --surface-2: #f7f3e8;
+  --line: rgba(20, 21, 15, 0.13);
+  --line-strong: rgba(20, 21, 15, 0.32);
+  --line-faint: rgba(20, 21, 15, 0.07);
+
+  /* ink text */
+  --fg: #14150f;
+  --fg-2: #4c4f45;
+  --fg-3: #77796d;
+
+  /* paper band (one step deeper than the page so it still reads as a band) */
+  --paper: #e8e3d4;
+  --paper-2: #ddd7c6;
+  --paper-ink: #14150f;
+  --paper-muted: #5b5e51;
+  --paper-line: rgba(20, 21, 15, 0.16);
+
+  /* accents — olive holds contrast on cream, lime does not */
+  --accent: #4f6b00;
+  --accent-hover: #405700;
+  --accent-2: #5a56c6;
+  --accent-3: #bd4527;
+  --on-accent: #f6f9ec;
+
+  --nav-bg: rgba(244, 241, 232, 0.82);
+  --hover-wash: rgba(20, 21, 15, 0.045);
+  --grid-line: rgba(20, 21, 15, 0.06);
+  --grid-line-2: rgba(20, 21, 15, 0.04);
+  --hero-wash: rgba(20, 26, 12, 0.07);
+  --hero-grad: linear-gradient(180deg, #f7f4eb 0%, #f3f0e6 46%, #efece0 100%);
+  --card-grad: linear-gradient(140deg, #fbf8ef 0%, #f2eee2 62%);
+  --shadow-lift: 0 30px 70px rgba(38, 36, 24, 0.16);
+  --backdrop: rgba(52, 50, 38, 0.42);
+  --scroll-thumb: #c9c3b1;
+  --scroll-thumb-hover: #b4ae9c;
+}
+
+/* the hero field is mostly light already — just soften it */
+:root[data-theme='light'] .hero__bg {
+  opacity: 0.55;
+}
+
+:root[data-theme='light'] .hero::after {
+  opacity: 0.03;
+}
+
+:root[data-theme='light'] .hero__orb {
+  --orb-line: 79, 107, 0;
+  --orb-node: 20, 21, 15;
+  opacity: 0.5;
+}
+
+:root[data-theme='light'] .work__glow,
+:root[data-theme='light'] .svc-section__glow,
+:root[data-theme='light'] .contact__glow {
+  opacity: 0.55;
+}
+
+/* dark panels on paper throw a paper shadow, not a black one */
+:root[data-theme='light'] .console,
+:root[data-theme='light'] .frame {
+  box-shadow: 0 24px 60px rgba(38, 36, 24, 0.2);
+}
+
+:root[data-theme='light'] .dialog {
+  box-shadow: 0 40px 100px rgba(38, 36, 24, 0.28);
+}
+
+/* the featured screens sit inside a light card — give them a defined edge */
+:root[data-theme='light'] .feat__visual,
+:root[data-theme='light'] .card__thumb {
+  border-color: rgba(20, 21, 15, 0.16);
+}

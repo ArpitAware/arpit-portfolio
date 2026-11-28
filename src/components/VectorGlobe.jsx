@@ -50,6 +50,17 @@ export default function VectorGlobe() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    // Colours come from CSS so the diagram re-tints with the theme.
+    const readPalette = () => {
+      const styles = getComputedStyle(canvas);
+      return {
+        line: styles.getPropertyValue('--orb-line').trim() || '205, 247, 81',
+        node: styles.getPropertyValue('--orb-node').trim() || '242, 240, 234',
+      };
+    };
+
+    let palette = readPalette();
+
     const { nodes, links } = build(COUNT);
     const reduced = prefersReducedMotion();
     const scrollStart = window.scrollY;
@@ -119,7 +130,7 @@ export default function VectorGlobe() {
         const q = projected[b];
         const depth = (p.z + q.z) / 2;
         const alpha = Math.max(0.02, 0.16 + depth * 0.14);
-        ctx.strokeStyle = `rgba(205, 247, 81, ${alpha})`;
+        ctx.strokeStyle = `rgba(${palette.line}, ${alpha})`;
         ctx.beginPath();
         ctx.moveTo(p.x, p.y);
         ctx.lineTo(q.x, q.y);
@@ -130,8 +141,8 @@ export default function VectorGlobe() {
         const depth = (point.z + 1) / 2;
         const size = (point.hot ? 2.6 : 1.4) * point.scale;
         ctx.fillStyle = point.hot
-          ? `rgba(205, 247, 81, ${0.35 + depth * 0.55})`
-          : `rgba(242, 240, 234, ${0.06 + depth * 0.22})`;
+          ? `rgba(${palette.line}, ${0.35 + depth * 0.55})`
+          : `rgba(${palette.node}, ${0.06 + depth * 0.22})`;
         ctx.beginPath();
         ctx.arc(point.x, point.y, size, 0, Math.PI * 2);
         ctx.fill();
@@ -163,10 +174,20 @@ export default function VectorGlobe() {
     );
     observer.observe(canvas);
 
+    const themeObserver = new MutationObserver(() => {
+      palette = readPalette();
+      if (reduced) paint(0);
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    });
+
     window.addEventListener('resize', resize);
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
+      themeObserver.disconnect();
       window.removeEventListener('resize', resize);
     };
   }, []);

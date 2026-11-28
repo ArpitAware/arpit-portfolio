@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
 import { NAV, PROFILE } from '../data/profile';
+import useTheme from '../hooks/useTheme';
 
 export default function Nav() {
   const { pathname } = useLocation();
@@ -11,6 +12,7 @@ export default function Nav() {
   const closeRef = useRef(null);
   const toggleRef = useRef(null);
   const current = pathname === '/' ? active : '';
+  const { theme, toggle: toggleTheme } = useTheme();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -84,9 +86,22 @@ export default function Nav() {
           </nav>
 
           <div className="nav__actions">
+            <button
+              type="button"
+              className="nav__theme"
+              onClick={toggleTheme}
+              aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
+              title={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
+            >
+              {theme === 'light' ? (
+                <Moon size={14} aria-hidden="true" />
+              ) : (
+                <Sun size={14} aria-hidden="true" />
+              )}
+            </button>
             <Link
               to="/projects"
-              className={`nav__link${pathname === '/projects' ? ' is-active' : ''}`}
+              className={`nav__link nav__all${pathname === '/projects' ? ' is-active' : ''}`}
             >
               All projects
             </Link>
@@ -143,7 +158,9 @@ export default function Nav() {
             </Link>
           ))}
           <Link to="/projects" className="menu__link" onClick={() => setOpen(false)}>
-            <span className="menu__index" aria-hidden="true">07</span>
+            <span className="menu__index" aria-hidden="true">
+              {String(NAV.length + 1).padStart(2, '0')}
+            </span>
             Projects
           </Link>
         </nav>

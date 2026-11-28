@@ -23,8 +23,24 @@
 
   /* accents */
   --accent: #cdf751;
+  --accent-hover: #dcff72;
   --accent-2: #9b9bff;
   --accent-3: #ff7a5c;
+  --on-accent: #0a0b06;
+
+  /* themed surfaces (overridden in light mode) */
+  --line-faint: rgba(255, 255, 255, 0.04);
+  --nav-bg: rgba(7, 8, 10, 0.78);
+  --hover-wash: rgba(255, 255, 255, 0.04);
+  --grid-line: rgba(255, 255, 255, 0.045);
+  --grid-line-2: rgba(255, 255, 255, 0.03);
+  --hero-wash: rgba(24, 31, 24, 0.85);
+  --hero-grad: linear-gradient(180deg, #0a0c0e 0%, #080a0b 46%, #060708 100%);
+  --card-grad: linear-gradient(140deg, #12161a 0%, #0b0e10 62%);
+  --shadow-lift: 0 34px 90px rgba(0, 0, 0, 0.55);
+  --backdrop: rgba(4, 5, 7, 0.72);
+  --scroll-thumb: #262a2d;
+  --scroll-thumb-hover: #34393d;
 
   /* type */
   --serif: "Instrument Serif", ui-serif, Georgia, serif;

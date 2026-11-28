@@ -8,6 +8,7 @@ import NotFound from './pages/NotFound';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/sections.css';
+import './styles/theme.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

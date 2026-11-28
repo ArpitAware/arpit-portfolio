@@ -36,6 +36,7 @@ export const PROFILE = {
 
 export const NAV = [
   { id: 'showcase', label: 'Showcase' },
+  { id: 'services', label: 'Build with me' },
   { id: 'work', label: 'Work' },
   { id: 'about', label: 'About' },
   { id: 'skills', label: 'Stack' },
