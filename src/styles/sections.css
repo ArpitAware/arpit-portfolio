@@ -645,8 +645,17 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.3rem;
+}
+
+.console__prompt {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
   margin-top: auto;
-  padding-top: 0.75rem;
+  padding-top: 0.85rem;
+  border-top: 1px dashed var(--line);
+  font-size: 0.6875rem;
+  color: var(--fg-3);
 }
 
 .cite {

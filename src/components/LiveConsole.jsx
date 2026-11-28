@@ -111,6 +111,12 @@ export default function LiveConsole() {
               ))}
             </div>
           )}
+
+          <p className="console__prompt">
+            <span className="query__prompt">›</span>
+            <span className="console__ghost">ask a follow-up</span>
+            <span className="caret" />
+          </p>
         </div>
       </div>
     </div>
